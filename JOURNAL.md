@@ -188,3 +188,27 @@ Here is how I used AI fro the job
 Rest everything was done by a human
 
 **Total time spent: 3hours 30mins**
+
+# December 11: Started working on the firmware
+
+So, before getting into the long abyss of writing down the firmware. I sat down to plan the firmware first. I used a bit of AI here for a few idea inspirations.
+
+So this keychain will have 14 animations whihc are Write, Comet, Bounce, Mirror, Breathe, Heartbeat, Rainbow flow, Twinkle, Solid glow, Candle, Wave, Liquid, Fill and a lil secret message in morse code.
+
+Controls(using motion sensor and one small button);
+- Short press will move on to the next animation
+- Double press will adjust the brightness of the leds
+- Triple press will show the battery level using the leds
+- Holding the button for a second will turn the loop on or off
+- holding the button for 3 seconds will show the hidden morse code message
+- shaking the keychain will show sparkle burst(somehow)
+- tilting the keychain will show some kind of liquid animation
+
+So all the animations are auto loop, they will play one by one. And each one plays as long as it needs.
+
+I've also shifted to 503030 li ion cell which will give me longer run. 
+
+now moving on to the firmware setup, i did it in PlatformIO with Attiny1614a at 10Mhz and made one config file with all the pins and settings in one place.
+
+I used ai to plan the features and animations.
+
