@@ -2,5 +2,7 @@
 #include <Arduino.h>
 
 void drawComet(uint32_t ms);
+void drawBounce(uint32_t ms);
+void drawMirror(uint32_t ms);
 void drawBreathe(uint32_t ms);
 void drawSolidGlow(uint32_t ms);

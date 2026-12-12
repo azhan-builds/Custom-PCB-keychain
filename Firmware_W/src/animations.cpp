@@ -8,6 +8,8 @@ struct Animation{
 };
 Animation animations[] = {
     {drawComet, 10000},
+    {drawBounce, 10000},
+    {drawMirror, 9000},
     {drawBreathe, 12000},
     {drawSolidGlow, 10000},
 };
