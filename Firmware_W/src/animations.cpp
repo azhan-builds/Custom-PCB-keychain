@@ -1,0 +1,53 @@
+#include "animations.h"
+#include "effects.h"
+#include "leds.h"
+
+struct Animation{
+    void (*draw)(uint32_t ms);
+    uint32_t duration;
+};
+Animation animations[] = {
+    {drawSolidGlow, 10000},
+};
+
+const uint8_t NUM_ANIMATIONS = sizeof(animations) / sizeof(animations[0]);
+uint8_t current = 0;
+uint32_t startTime = 0;
+uint32_t lastFrame = 0;
+bool autoLoop = true;
+bool hold = false;
+void animationsBegin(){
+    animationsPlay(0);
+}
+
+void animationsPlay(uint8_t index){
+    current= index%NUM_ANIMATIONS;
+    startTime = millis();
+    ledsClear();
+}
+
+void animationsNext(){
+    animationsPlay(current+1);
+}
+void animationsSetAutoLoop(bool on){
+    autoLoop =on;
+}
+void animationsSetHold(bool on){
+    hold= on;
+}
+
+
+void animationsUpdate(){
+    uint32_t now = millis();
+    if (now - lastFrame < FRAME_MS){
+        return;
+    }
+    lastFrame = now;
+    uint32_t ms = now-startTime;
+    if (autoLoop && !hold && ms>= animations[current].duration){
+        animationsNext();
+        ms = 0;
+    }
+    animations[current].draw(ms);
+    ledsShow();
+}
