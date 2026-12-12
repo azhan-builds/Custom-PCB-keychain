@@ -212,3 +212,51 @@ now moving on to the firmware setup, i did it in PlatformIO with Attiny1614a at 
 
 I used ai to plan the features and animations.
 
+I began by writing the Led core, which will be the very base that every animation will use.
+
+So the idea is simple, each animation first draws the entire animation on a sketch and then a function displays it on the leds. 
+Now because everything goes through one function, i can control things like brightness more easily.
+
+I added a "Color" type, which is just basically RBG color in one variable. 'ledsShow()' function sends the entire frame of animation to the 9 leds.
+Brightness levels, so i can shift between 10%, 25% and 40%.
+I also added helpers to dim colors or to mix them to make a rainbow. I also defined the positions of each leds, which will be necessary for a few animations like liquid animations.
+
+The only bugs so far were typos, and nothing major. I used AI to help me make sure the logic is correct. The code itself was written by me.
+
+I moved on and built the animations system. This system will make sure that each animations plays for a set of time, and moves to the next animations when the time is up
+
+For now, i did not add all 14 images. I just added one solid glow animations. The rest will be added one by one
+
+And there wo go, we have our first two real animations in
+
+The first one is Comet, which is basically a pink dot that runs from left to right and has a fading tail.
+the second one is Breathe, which is all leds fading in and out. I've made it so each fade is a shift of shade between gold and pink.
+
+For breate, i also added a helper wave(). It basically smooths down a few numbers so fading in and out doesn't feel spontaneous and ramped.
+
+I added bounce animation which is one dot running from one tip of the W to the other and back again. Added mirror animations, in which one dot begins at each tip of the W and then meets in the middle. The tips are pink and it becomes gold when it reaches the middle, then fades out and starts again
+
+I also added heartbeat which is basically all 9 leds pulsing red like a real heartbeat. Then twinkle which is random LEDs lighting up white or lightble and then slowly fading.
+
+
+Next i added rainbow, which is rainbow colours spreading across the W and slowly slide along with it.
+I also added candle, which is a warm orange color flicker like a small flame. I made the flicker soft instead of jumpy.
+
+I added wave which a ripple of teal and blue light flowing down W. I used the positions of leds here, so it makes it look better,
+
+that's 10 of 14 animations.
+
+I then moved to write animations, which is basically w drawing itself in gold to pink. It's like someone writing it with a pen. Each led fades in and then fades out. Then i addded fill animations, the W fills up led by led from gold to pink. It stays full for a moment and then empties out.
+
+I also added liquid animation which uses the accelerometer to work out  the lowest side of the W, and then aqua light gathers at that part like water. I still have to integrate the accelerometer tho.
+
+And in the end comes the morse code, which is the secret message. I've made it pretty hard to notice, for i want it to be just there.
+And since my repo is public, i kept the message in a different file and made sure git ignores it. I did upload a example file tho.
+
+And that is all 14  animations donneeee :))))
+
+i ran the platformIo build, and everything passes clean with a success
+![success screenshot](https://cdn.hackclub.com/01a26b99-0df6-75b2-b708-31d0e2f6edf7/Screenshot%202026-12-13%20002139.png)
+
+
+**Total Time spent: 3hours 46mins**

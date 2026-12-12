@@ -28,7 +28,7 @@ A small PCB keychain, custom designed using eleven addressable RGB Leds placed i
 - slide switch as power switch
 - 100nF and 10uF capacitors for decouplling
 - 330ohm resistor
-- 402030 li-ion pouch cell.
+- 503030 li-ion pouch cell.
 
 ## Status
 
