@@ -14,6 +14,9 @@ Animation animations[] = {
     {drawHeartbeat, 10000},
     {drawTwinkle, 15000},
     {drawSolidGlow, 10000},
+    {drawRainbow, 15000},
+    {drawCandle, 20000},
+    {drawWave, 12000},
 };
 
 const uint8_t NUM_ANIMATIONS = sizeof(animations) / sizeof(animations[0]);

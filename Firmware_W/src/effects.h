@@ -8,3 +8,6 @@ void drawBreathe(uint32_t ms);
 void drawHeartbeat(uint32_t ms);
 void drawTwinkle(uint32_t ms);
 void drawSolidGlow(uint32_t ms);
+void drawRainbow(uint32_t ms);
+void drawCandle(uint32_t ms);
+void drawWave(uint32_t ms);

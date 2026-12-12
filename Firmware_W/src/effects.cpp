@@ -7,6 +7,10 @@ const Color LAVENDER = {170,110,255};
 const Color DEEP_RED = {255,0,15};
 const Color WARM_WHITE = {255,240,220};
 const Color ICE_BLUE = {150,200,255};
+const Color EMBER = {255,50,0};
+const Color FLAME= {255,140,20};
+const Color TEAL = {0,200,160};
+const Color OCEAN_BLUE = {0,80,255};
 
 void drawComet(uint32_t ms){
     ledsFade(200);
@@ -90,4 +94,31 @@ void drawTwinkle(uint32_t ms){
 
 void drawSolidGlow(uint32_t ms){
     ledsFill(GOLD);
+}
+
+void drawRainbow(uint32_t ms){
+    uint8_t start = ms/20;
+    for (uint8_t i=0; i<NUM_LEDS; i++){
+        frame[i] = rainbow(start+i*28);
+    }
+}
+
+
+uint8_t candleLevel[NUM_LEDS];
+void drawCandle(uint32_t ms){
+    for (uint8_t i=0; i<NUM_LEDS; i++){
+        uint8_t target = random(100,256);
+        candleLevel[i]= (candleLevel[i] * 3+target)/4;
+        Color c = mixColors(EMBER, FLAME, candleLevel[i]);
+        frame[i] = dimColor(c, candleLevel[i]);
+    }
+}
+
+void drawWave(uint32_t ms){
+    for (uint8_t i=0; i< NUM_LEDS; i++){
+        uint32_t offset = (255 - LED_Y[i]) *4;
+        uint8_t level = 40 + (uint16_t)wave(ms + offset, 2000) * 215 / 255;
+        Color c = mixColors(TEAL, OCEAN_BLUE, LED_Y[i]);
+        frame[i] = dimColor(c, level);
+    }
 }
