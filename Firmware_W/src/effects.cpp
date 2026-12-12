@@ -4,6 +4,9 @@
 const Color GOLD = {255,150,20};
 const Color ROSE = {255,70,120};
 const Color LAVENDER = {170,110,255};
+const Color DEEP_RED = {255,0,15};
+const Color WARM_WHITE = {255,240,220};
+const Color ICE_BLUE = {150,200,255};
 
 void drawComet(uint32_t ms){
     ledsFade(200);
@@ -49,6 +52,40 @@ void drawBreathe(uint32_t ms){
     uint8_t drift= wave(ms, 12000);
     Color c = mixColors(GOLD, ROSE, drift);
     ledsFill(dimColor(c, level));
+}
+
+uint8_t beat(uint32_t t, uint32_t start, uint8_t peak){
+    if (t<start){
+        return 0;
+    }
+    uint32_t d= t-start;
+    if (d < 60){
+        return peak*d/60;
+    }
+    if (d<260){
+        return peak - peak * (d-60)/200;
+    }
+    return 0;
+}
+
+void drawHeartbeat(uint32_t ms){
+    uint32_t t= ms%1100;
+    uint8_t first= beat(t, 0, 255);
+    uint8_t second = beat(t,250, 170);
+    uint8_t level = max(first, second);
+    ledsFill(dimColor(DEEP_RED, level));
+}
+
+void drawTwinkle(uint32_t ms){
+    ledsFade(235);
+    if (random(12) == 0){
+        uint8_t led = random(NUM_LEDS);
+        if (random(2) ==0) {
+            frame[led] = WARM_WHITE;
+        } else {
+            frame[led] = ICE_BLUE;
+        }
+    }
 }
 
 void drawSolidGlow(uint32_t ms){
