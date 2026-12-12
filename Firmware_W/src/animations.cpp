@@ -7,6 +7,8 @@ struct Animation{
     uint32_t duration;
 };
 Animation animations[] = {
+    {drawComet, 10000},
+    {drawBreathe, 12000},
     {drawSolidGlow, 10000},
 };
 

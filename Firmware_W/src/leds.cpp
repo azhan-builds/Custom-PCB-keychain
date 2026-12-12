@@ -80,3 +80,8 @@ Color rainbow(uint8_t pos){
     }
     return result;
 }
+
+uint8_t wave(uint32_t ms, uint32_t period){
+    uint8_t pos = (ms % period) * 256/period;
+    return tinyNeoPixel::sine8(pos + 192);
+}

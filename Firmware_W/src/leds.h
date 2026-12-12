@@ -21,3 +21,5 @@ void ledsFade(uint8_t keep);
 Color dimColor(Color c, uint8_t amount);
 Color mixColors(Color a, Color b, uint8_t t);
 Color rainbow(uint8_t pos);
+
+uint8_t wave(uint32_t ms, uint32_t period);
