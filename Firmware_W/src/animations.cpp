@@ -29,6 +29,10 @@ uint32_t startTime = 0;
 uint32_t lastFrame = 0;
 bool autoLoop = true;
 bool hold = false;
+const uint16_t FLASH_MS=500;
+Color flashColor = {0,0,0};
+uint32_t flashStart = 0;
+bool flashing= false;
 void animationsBegin(){
     animationsPlay(0);
 }
@@ -49,6 +53,17 @@ void animationsSetHold(bool on){
     hold= on;
 }
 
+uint8_t animationsCurrent(){
+    return current;
+}
+uint8_t animationsCount(){
+    return NUM_ANIMATIONS;
+}
+void animationsFlash(Color c){
+    flashColor = c;
+    flashStart = millis();
+    flashing=true;
+}
 
 void animationsUpdate(){
     uint32_t now = millis();
@@ -56,6 +71,17 @@ void animationsUpdate(){
         return;
     }
     lastFrame = now;
+    if (flashing){
+        uint32_t since= now-flashStart;
+        if (since < FLASH_MS){
+            uint8_t level= 255-since*255/FLASH_MS;
+            ledsFill(dimColor(flashColor, level));
+            ledsShow();
+            return;
+        }
+        flashing=false;
+        ledsClear();
+    }
     uint32_t ms = now-startTime;
     if (autoLoop && !hold && ms>= animations[current].duration){
         animationsNext();
