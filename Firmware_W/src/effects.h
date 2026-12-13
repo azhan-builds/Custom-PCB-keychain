@@ -20,3 +20,5 @@ extern int8_t tiltX;
 void showBatteryLevel(uint8_t level);
 void drawCharging(uint32_t ms);
 void drawFull(uint32_t ms);
+void drawSparkle(uint32_t ms);
+uint32_t morseLength();

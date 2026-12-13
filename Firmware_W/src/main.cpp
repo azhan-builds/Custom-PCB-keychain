@@ -6,6 +6,7 @@
 #include "settings.h"
 #include "battery.h"
 #include "effects.h"
+#include "motion.h"
 
 const uint8_t BRIGHTNESS_LEVELS[3] = {BRIGHT_LOW, BRIGHT_MID, BRIGHT_HIGH};
 uint8_t brightnessIndex = 1;
@@ -20,10 +21,15 @@ bool showingCharging = false;
 bool showingFull = false;
 uint32_t fullStart = 0;
 bool lowBattery = false;
+const uint32_t SPARKLE_MS =1500;
+bool showingSparkle = false;
+bool showingMorse = false;
+uint32_t motionStart = 0;
 
 void setup() {
     ledsBegin();
     buttonBegin();
+    motionBegin();
 
     brightnessIndex = loadBrightness();
     ledsSetBrightness(BRIGHTNESS_LEVELS[brightnessIndex]);
@@ -82,6 +88,34 @@ void loop() {
     if (lowBattery){
         press= BUTTON_NONE;
     }
+
+    MotionEvent motion = motionUpdate();
+    bool busy = lowBattery || showingCharging || showingFull;
+    if (motion==MOTION_SHAKE && !busy){
+        showingSparkle =true;
+        showingMorse =false;
+        motionStart = millis();
+        animationsSetOverride(drawSparkle);
+    }
+    if (motion == MOTION_DOUBLE_TAP && !busy){
+        showingMorse =true;
+        showingSparkle = false;
+        motionStart = millis();
+        animationsSetOverride(drawMorse);
+    }
+    if (showingSparkle && millis() -motionStart > SPARKLE_MS){
+        showingSparkle = false;
+        if (!busy){
+            animationsSetOverride(nullptr);
+        }
+    }
+    if (showingMorse && millis() -motionStart > morseLength()){
+        showingMorse = false;
+        if (!busy){
+            animationsSetOverride(nullptr);
+        }
+    }
+
     if (press==BUTTON_SINGLE){
         if (showingCharging|| showingFull){
             showingCharging =false;

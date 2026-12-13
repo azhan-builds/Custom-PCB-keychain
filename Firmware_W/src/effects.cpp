@@ -265,3 +265,11 @@ void drawFull(uint32_t ms){
     uint8_t level = 60 + (uint16_t) wave(ms, 3000)* 195/255;
     ledsFill(dimColor(GREEN, level));
 }
+
+void drawSparkle(uint32_t ms){
+    ledsFade(180);
+    if (ms < 1000){
+        frame[random(NUM_LEDS)] = WARM_WHITE;
+        frame[random(NUM_LEDS)] = GOLD;
+    }
+}

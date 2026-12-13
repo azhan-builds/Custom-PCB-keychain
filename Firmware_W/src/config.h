@@ -12,3 +12,4 @@
 #define BRIGHT_MID 64
 #define BRIGHT_HIGH 102
 #define FRAME_MS 20
+#define TILT_DIRECTION 1
