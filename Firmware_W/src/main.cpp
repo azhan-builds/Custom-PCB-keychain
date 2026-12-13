@@ -4,6 +4,8 @@
 #include "animations.h"
 #include "button.h"
 #include "settings.h"
+#include "battery.h"
+#include "effects.h"
 
 const uint8_t BRIGHTNESS_LEVELS[3] = {BRIGHT_LOW, BRIGHT_MID, BRIGHT_HIGH};
 uint8_t brightnessIndex = 1;
@@ -20,6 +22,9 @@ void setup() {
     loopOn = loadLoop();
     animationsSetAutoLoop(loopOn);
     
+    batteryBegin();
+    showBatteryLevel(batteryLevel());
+
     animationsBegin();
     if (!loopOn){
         animationsPlay(loadAnimation());
@@ -27,6 +32,7 @@ void setup() {
 }
 
 void loop() {
+    batteryUpdate();
     ButtonEvent press = buttonUpdate();
     if (press == BUTTON_SINGLE){
         animationsNext();
@@ -41,6 +47,10 @@ void loop() {
         brightnessIndex = (brightnessIndex+1) %3;
         ledsSetBrightness(BRIGHTNESS_LEVELS[brightnessIndex]);
         saveBrightness(brightnessIndex);
+    }
+
+    if (press == BUTTON_TRIPLE){
+        showBatteryLevel(batteryLevel());
     }
     
     if (press==BUTTON_HOLD_1S){

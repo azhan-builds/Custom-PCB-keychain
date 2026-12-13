@@ -227,3 +227,20 @@ void drawLiquid(uint32_t ms){
         frame[i] = dimColor(AQUA, level);
     }
 }
+
+void showBatteryLevel(uint8_t level){
+    for (uint8_t count=1; count<=level; count++){
+        showFillLevel(count);
+        ledsShow();
+        delay(150);
+    }
+
+    delay(1000);
+    for (uint8_t i=0; i<25; i++){
+        ledsFade(200);
+        ledsShow();
+        delay(20);
+    }
+    ledsClear();
+    ledsShow();
+}
