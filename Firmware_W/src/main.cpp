@@ -12,6 +12,14 @@ uint8_t brightnessIndex = 1;
 bool loopOn =true;
 const Color LOOP_ON_FLASH = {255,150,20};
 const Color LOOP_OFF_FLASH = {255,255,255};
+const uint16_t NEARLY_EMPTY_MV = 3300;
+const uint16_t PROBABLY_FULL_MV =4150;
+const uint32_t FULL_GLOW_MS = 60000;
+bool wasCharging = false;
+bool showingCharging = false;
+bool showingFull = false;
+uint32_t fullStart = 0;
+bool lowBattery = false;
 
 void setup() {
     ledsBegin();
@@ -33,13 +41,59 @@ void setup() {
 
 void loop() {
     batteryUpdate();
-    ButtonEvent press = buttonUpdate();
-    if (press == BUTTON_SINGLE){
-        animationsNext();
-        if (loopOn){
-            animationsSetHold(true);
+
+    bool charging = batteryCharging();
+    if (charging && !wasCharging){
+        showingCharging = true;
+        showingFull=false;
+        animationsSetOverride(drawCharging);
+        if (lowBattery){
+            lowBattery = false;
+            ledsSetBrightness(BRIGHTNESS_LEVELS[brightnessIndex]);
+            animationsSetHold(false);
+        }
+    }
+
+    if (!charging && wasCharging){
+        showingCharging = false;
+        if (batteryVoltage() >= PROBABLY_FULL_MV){
+            showingFull = true;
+            fullStart =millis();
+            animationsSetOverride(drawFull);
         } else{
-            saveAnimation(animationsCurrent());
+            animationsSetOverride(nullptr);
+        }
+    }
+    wasCharging = charging;
+    if (showingFull && millis() - fullStart > FULL_GLOW_MS){
+        showingFull =false;
+        animationsSetOverride(nullptr);
+    }
+    if (!charging && !lowBattery && batteryVoltage() < NEARLY_EMPTY_MV){
+        lowBattery =true;
+        showingFull =false;
+        animationsSetOverride(nullptr);
+        ledsSetBrightness(BRIGHT_LOW);
+        animationsPlayComet();
+        animationsSetHold(true);
+    }
+
+    ButtonEvent press = buttonUpdate();
+    if (lowBattery){
+        press= BUTTON_NONE;
+    }
+    if (press==BUTTON_SINGLE){
+        if (showingCharging|| showingFull){
+            showingCharging =false;
+            showingFull = false;
+            animationsSetOverride(nullptr);
+        } else{
+            animationsNext();
+            if (loopOn){
+                animationsSetHold(true);
+            } else{
+                saveAnimation(animationsCurrent());
+            }
         }
     }
 

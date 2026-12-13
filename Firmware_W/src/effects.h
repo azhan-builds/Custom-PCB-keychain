@@ -18,3 +18,5 @@ void drawMorse(uint32_t ms);
 void showFillLevel(uint8_t count);
 extern int8_t tiltX;
 void showBatteryLevel(uint8_t level);
+void drawCharging(uint32_t ms);
+void drawFull(uint32_t ms);

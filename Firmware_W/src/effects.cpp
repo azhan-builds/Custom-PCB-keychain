@@ -1,6 +1,7 @@
 #include "effects.h"
 #include "leds.h"
 #include "secret.h"
+#include "battery.h"
 
 const Color GOLD = {255,150,20};
 const Color ROSE = {255,70,120};
@@ -13,6 +14,7 @@ const Color FLAME= {255,140,20};
 const Color TEAL = {0,200,160};
 const Color OCEAN_BLUE = {0,80,255};
 const Color AQUA = {40,230,255};
+const Color GREEN = {40,255,80};
 
 void drawComet(uint32_t ms){
     ledsFade(200);
@@ -243,4 +245,23 @@ void showBatteryLevel(uint8_t level){
     }
     ledsClear();
     ledsShow();
+}
+
+void drawCharging(uint32_t ms){
+    uint8_t level= batteryLevel();
+    ledsClear();
+    for (uint8_t k=0; k<level; k++){
+        frame[NUM_LEDS - 1 -k] = dimColor(GOLD, 100);
+    }
+    uint8_t next = level;
+    if (next >= NUM_LEDS){
+        next = NUM_LEDS-1;
+
+    }
+    frame[NUM_LEDS-1-next] = dimColor(GOLD, wave(ms, 1500));
+}
+
+void drawFull(uint32_t ms){
+    uint8_t level = 60 + (uint16_t) wave(ms, 3000)* 195/255;
+    ledsFill(dimColor(GREEN, level));
 }

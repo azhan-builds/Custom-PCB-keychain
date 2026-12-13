@@ -11,4 +11,6 @@ void animationsSetHold(bool on);
 uint8_t animationsCurrent();
 uint8_t animationsCount();
 void animationsFlash(Color c);
+void animationsSetOverride(void(*draw)(uint32_t ms));
+void animationsPlayComet();
 

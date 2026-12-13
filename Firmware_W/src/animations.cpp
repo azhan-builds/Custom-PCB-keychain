@@ -33,6 +33,8 @@ const uint16_t FLASH_MS=500;
 Color flashColor = {0,0,0};
 uint32_t flashStart = 0;
 bool flashing= false;
+void (*overrideDraw)(uint32_t ms)=nullptr;
+uint32_t overrideStart =0;
 void animationsBegin(){
     animationsPlay(0);
 }
@@ -65,6 +67,20 @@ void animationsFlash(Color c){
     flashing=true;
 }
 
+void animationsSetOverride(void(*draw)(uint32_t ms)){
+    overrideDraw = draw;
+    overrideStart=millis();
+    ledsClear();
+}
+void animationsPlayComet(){
+    for (uint8_t i=0; i<NUM_ANIMATIONS; i++){
+        if (animations[i].draw==drawComet){
+            animationsPlay(i);
+            return;
+        }
+    }
+}
+
 void animationsUpdate(){
     uint32_t now = millis();
     if (now - lastFrame < FRAME_MS){
@@ -81,6 +97,11 @@ void animationsUpdate(){
         }
         flashing=false;
         ledsClear();
+    }
+    if (overrideDraw!=nullptr){
+        overrideDraw(now - overrideStart);
+        ledsShow();
+        return;
     }
     uint32_t ms = now-startTime;
     if (autoLoop && !hold && ms>= animations[current].duration){
