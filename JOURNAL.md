@@ -260,3 +260,48 @@ i ran the platformIo build, and everything passes clean with a success
 
 
 **Total Time spent: 3hours 46mins**
+
+# December 13: Continued on with the firmware
+
+Now the thing is, the keychain only has one button but it needs to do a lot of things. Now the button needs to understand five different presses which are single, double, triple, holding for 1 second and also holding for 3 seconds.
+
+I've added a 400ms delay to a press, so it can wait if a person is about to do more than one press.
+
+I've also added 1s and 3s hold. I also added debouncing.
+
+A single press moves to the next animation, doubles press switches the brightness, triple press and holds have been decided but not written yet so that is the next thing.
+
+Now, i also made the keychain remember a few of its setting even if it's turned off. It's possible, because AtTiny has a small memory called EEPROM which is only 256 bytes. I used 3 bytes of it. One for brighness, one for loop toggle, and one for which animation it was on.
+
+I also connected the 1 sec button hold. It will be used to turn the auto loop on or off.
+
+Most bugs so far were typos and function misindentation(if that is a thing). 
+
+Then i moved towards the battery. now the battery connected to the Attiny through two 1M ohm resistors, which helps cut the voltage into half. and then i use that voltage to estimate the battery percentage. Now for the user to be able to see that, 3.4v shows 1 led and 4.15v or more shows all 9. And everything in between is spread out evenly.
+
+Because one reading is too noisy, i make it take 8 readings and average it. 
+
+Everytime the keychain is turned on, it shows the battery level before going into the animation. pressing the button 3 times also shows the battery level.
+
+When the board comes, i might have to readjust because  1M ohm resistors are quite weak for the chip. 
+
+I also added the low battery and chargin part.
+When you  plug in the charger, the normal animations stops and the leds starts filling up based on the battery level in gold.
+
+When the charging id done, and the battery is above 4.15v then the keychain pulses green for a minute.
+
+Now when the  keychain goes below 3.3v, it goes into low power mode. It goes to the least brightness ans switches to Comet animation because it uses the least amount of power. the button is also ignore when there is low power.
+
+I had to add an override, so charging and green glow take over whenever you charge or low battery. 
+
+And the last big part of the firmware was the accelerometer. The LIS2DH12. The microcontroller talks to it over I2C
+Using the accelerometer, we are gonna check for double tap, title and shake. 
+
+Shaking with will set of white and gold sparkles. Tilting is the liquid animation which i mentioned earlier.
+
+Tbh, the hardest part in the whole firmware was this part. Going back and forth between datasheet and code. Ai also helped me improve some of the parts, and understand the data sheet better. So far we are about 95% done with the firmware. And next i will complete the rest
+
+i ran the build and it came out clean.
+![success message](https://cdn.hackclub.com/01a270d0-b6cf-74c6-b150-ee4c56771d22/Screenshot%202026-12-14%20004024.png)
+
+**Total time spent: 4hours 10mins**
