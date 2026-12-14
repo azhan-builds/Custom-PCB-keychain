@@ -305,3 +305,12 @@ i ran the build and it came out clean.
 ![success message](https://cdn.hackclub.com/01a270d0-b6cf-74c6-b150-ee4c56771d22/Screenshot%202026-12-14%20004024.png)
 
 **Total time spent: 4hours 10mins**
+
+# December 15: BOM and Readme
+
+It's almost time to submit, yayyy. 
+Now, time for the BOM file. 
+
+I made the BOM for 5 boards. And i specifically went for indian sellers because i will not be able to deal with the customs if go for  international sellrs. Although i had some trouble finding some of the compoenents, i was able to source all of them. The pcb is coming out to about 838rs. 
+
+next is updating the readme.
