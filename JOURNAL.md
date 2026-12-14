@@ -67,7 +67,7 @@ Now we need to add a 3.3v regulator, so i decided to use MCP1700 regulator to pr
 here are the connections so far:
 ![schematics](https://cdn.hackclub.com/01a1e5e9-c6a2-7632-a689-4176393a33bf/Screenshot%202026-11-17%20012056.png)
 
-**Total time spent: 1h 23min**
+**Total time spent: 1h 23m**
 
 # November 17: added battery monitoring section and microcontroller has been integrated
 
@@ -88,7 +88,7 @@ Now for the microcontroller's signal connection, i added two resistors 4.7k(R7) 
 R7 is connected to PA0, and will be used for programming. R8 is connected to PA1, which will be carrying sgnal to the addressable led.
 ![resistors](https://cdn.hackclub.com/01a1e83a-454e-7472-8fda-43125839feb0/Screenshot%202026-11-17%20120805.png)
 
-**total time spent: 45min**
+**total time spent: 45m**
 
 # November 23: Added the accelerometer
 After quite a bit of time, i finally got back to the project. Now i began by adding the accelerometer. I've decided to use LIS2DH12 which is a small 3 axis accelerometer that allow the keychain to undersant movement and changes in orientation.
@@ -112,7 +112,7 @@ I also added two 4.7k ohm pull up resistor for the communication line SDA and SC
 Then i connected INT1 pin of the sensor to the PA3 pin of the microcontroller. INT2 was left unconneccted for now
 ![screenshot](https://cdn.hackclub.com/01a208a7-7f15-706a-8694-21a910481cab/Screenshot%202026-11-23%20191510.png)
 
-**Total time spent: 1hour**
+**Total time spent: 1h**
 
 # November 24: changes in led and power design
 I moved on to the led part of the schematics. As mentioned earlier, the plan was to use 7 leds. But now i will be using 11 addressable leds.
@@ -134,7 +134,7 @@ I also added 3 pin connector for programming the keychain. The pins are 3V3, GND
 
 I ran ERC, faced a few errors but fixed them swiftly so that's no issue. This completes the scheamatics of the keychain, and the next stop is the PCB design.
 
-**Total time spent: 2hours 19mins**
+**Total time spent: 2h 19m**
 
 # November 25: Footprints assigned
 
@@ -143,7 +143,7 @@ footprints:
 ![footprints](https://cdn.hackclub.com/01a20f05-9cf4-7ad4-942c-5234c162609a/Screenshot%202026-11-25%20005540.png)
 ![footprints](https://cdn.hackclub.com/01a20f06-7802-7aa7-a2b9-b637d66afda1/Screenshot%202026-11-25%20005642.png)
 
-**Total time spent: 45mins**
+**Total time spent: 45m**
 
 # November 27: PCB and routing
 
@@ -189,7 +189,7 @@ Here is how I used AI fro the job
 
 Rest everything was done by a human
 
-**Total time spent: 3hours 30mins**
+**Total time spent: 3h 30m**
 
 # December 11: Started working on the firmware
 
@@ -261,7 +261,7 @@ i ran the platformIo build, and everything passes clean with a success
 ![success screenshot](https://cdn.hackclub.com/01a26b99-0df6-75b2-b708-31d0e2f6edf7/Screenshot%202026-12-13%20002139.png)
 
 
-**Total Time spent: 3hours 46mins**
+**Total Time spent: 3h 46m**
 
 # December 13: Continued on with the firmware
 
@@ -306,7 +306,7 @@ Tbh, the hardest part in the whole firmware was this part. Going back and forth 
 i ran the build and it came out clean.
 ![success message](https://cdn.hackclub.com/01a270d0-b6cf-74c6-b150-ee4c56771d22/Screenshot%202026-12-14%20004024.png)
 
-**Total time spent: 4hours 10mins**
+**Total time spent: 4h 10m**
 
 # December 15: BOM and Readme
 
@@ -323,4 +323,4 @@ next is updating the readme.
 
  and that is alllll
 
- **total time spent: 1hour**
+ **Total time spent: 1h**
