@@ -320,3 +320,5 @@ next is updating the readme.
  ![success](https://cdn.hackclub.com/01a275fb-b350-72b8-be55-dfd9850ee8b5/Screenshot%202026-12-15%20004546.png)
 
  and that is alllll
+
+ **total time spent: 1hour**

@@ -65,7 +65,8 @@ the main files are:
 - `Firmware_W/` - firmware
 - `BOM.csv` - all the parts list with prices in India
 - `JOURNAL.md` - The entire build log
-
+ **This project uses no CAD file**
+ 
 # BOM
 the bom file is `BOM.csv`. Total for 5 boards is about Rs. 7,778 or $85.
 
