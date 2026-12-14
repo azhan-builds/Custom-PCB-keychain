@@ -1,0 +1,14 @@
+# KiCad backups, lock files and local history
+*.bak
+*.before-*
+*.drcfix*
+*-backups/
+_restore_backup_*/
+.history/
+*.lck
+~*
+fp-info-cache
+DRC.rpt
+
+# PlatformIO build folder
+Firmware_W/.pio/
