@@ -7,7 +7,7 @@ created_at: "2026-11-15"
 
 # November 17: finalised the hardware and started the schematics
 
-## POWER circuit schematics;
+**POWER circuit schematics;**
 Today, i started by finalising the hardware for the custom keychain and began with the schematics.
 
 The idea is to create a small pcb keychain using seven addressable RGB leds that will arranged in the shape of the letter 'W'. It will illuminate and have different animations, manual control and accelerometer as well.
@@ -49,7 +49,7 @@ This completes the power circuit.
 
 **total time spent: 1h 23m**
 
-## added battery management and voltage regulation
+**added battery management and voltage regulation**
 
 after completing the usb-c battery charging circuit, i moved on to the battery management part.
 I've decided that the keycahin will use a 402030 500 mah li ion pouch cell.
