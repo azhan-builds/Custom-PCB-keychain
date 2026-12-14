@@ -47,6 +47,8 @@ C1 is connected between VDD of charger and GND, while C2 is connected between VB
 
 This completes the power circuit.
 
+**total time spent: 1h 23m**
+
 ## added battery management and voltage regulation
 
 after completing the usb-c battery charging circuit, i moved on to the battery management part.
