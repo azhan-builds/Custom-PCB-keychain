@@ -314,3 +314,9 @@ Now, time for the BOM file.
 I made the BOM for 5 boards. And i specifically went for indian sellers because i will not be able to deal with the customs if go for  international sellrs. Although i had some trouble finding some of the compoenents, i was able to source all of them. The pcb is coming out to about 838rs. 
 
 next is updating the readme.
+
+ updated the readme and one final build gave success as well
+
+ ![success](https://cdn.hackclub.com/01a275fb-b350-72b8-be55-dfd9850ee8b5/Screenshot%202026-12-15%20004546.png)
+
+ and that is alllll
